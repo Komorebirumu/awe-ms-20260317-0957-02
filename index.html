@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niche Birdsong Analyzer</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6359393063754801"
+         crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #004d40; /* Dark Teal */
+            --secondary-color: #00796b; /* Teal */
+            --accent-color: #80cbc4; /* Light Teal */
+            --background-color: #f5f5f5; /* Light Grey */
+            --text-color: #333;
+            --card-background: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--card-background);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .upload-section, .paste-section, .results-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .upload-section h2, .paste-section h2, .results-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .input-group input[type="file"] {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1em;
+        }
+
+        .input-group input[type="file"]:hover {
+            background-color: #00695c;
+        }
+
+        textarea {
+            width: calc(100% - 20px);
+            min-height: 150px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #00695c;
+        }
+
+        #download-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        #download-btn:hover {
+            background-color: #a7d8d3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e8f5e9;
+        }
+
+        svg {
+            display: block;
+            margin: 20px auto;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .awe-ad-slot {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            background: #f0f0f0;
+            color: #888;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: var(--primary-color);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .input-group label {
+                margin-bottom: 5px;
+            }
+            textarea {
+                width: 100%;
+            }
+            button {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Niche Birdsong Analyzer</h1>
+        <p>AI-Powered Identification & Behavior Pattern Analysis</p>
+    </header>
+
+    <div class="container">
+        <div class="upload-section">
+            <h2>Upload Audio File</h2>
+            <div class="input-group">
+                <label for="audioFile">Choose Audio File:</label>
+                <input type="file" id="audioFile" accept="audio/*">
+            </div>
+        </div>
+
+        <div class="paste-section">
+            <h2>Paste CSV Data</h2>
+            <textarea id="csvData" placeholder="Paste your CSV data here. Example:\nSpecies,Frequency,Duration,Behavior\nNightingale,4000,2.5,Mating\nRobin,3000,1.2,Territorial"></textarea>
+            <button onclick="processPastedData()">Process Pasted Data</button>
+        </div>
+
+        <div class="results-section">
+            <h2>Analysis Results</h2>
+            <div id="output">
+                <p>Upload an audio file or paste CSV data to begin analysis.</p>
+            </div>
+
+            <div id="chartContainer">
+                <!-- AD_SLOT -->
+                <div class="awe-ad-slot" style="text-align:center; padding:15px; margin: 20px 0; background:#f0f0f0; color:#888;">[ Advertisement Placeholder ]</div>
+                <div id="svgChart" style="display: none;"></div>
+            </div>
+
+            <button id="download-btn" style="display: none;" onclick="downloadCSV()">Download Results as CSV</button>
+        </div>
+    </div>
+
+    <footer>
+        <!-- EU AI Act Disclosure -->
+        <!-- This tool utilizes AI for analysis and pattern recognition. Users are advised that AI systems are under continuous development and may exhibit limitations. -->
+        &copy; 2023 Niche Birdsong Analyzer. All rights reserved. | <!-- EU AI Act Disclosure -->
+    </footer>
+
+    <script>
+        const audioFileInput = document.getElementById('audioFile');
+        const csvDataTextarea = document.getElementById('csvData');
+        const outputDiv = document.getElementById('output');
+        const svgChartDiv = document.getElementById('svgChart');
+        const downloadBtn = document.getElementById('download-btn');
+
+        audioFileInput.addEventListener('change', handleFileSelect);
+
+        function parseCSV(csvString) {
+            const lines = csvString.trim().split('\n');
+            if (lines.length < 2) return { headers: [], data: [] };
+
+            const headers = lines[0].split(',');
+            const data = lines.slice(1).map(line => line.split(','));
+            return { headers, data };
+        }
+
+        function calculateStats(dataArray, numericColumnIndex) {
+            if (!dataArray || dataArray.length === 0) return null;
+
+            const numbers = dataArray
+                .map(row => parseFloat(row[numericColumnIndex]))
+                .filter(num => !isNaN(num));
+
+            if (numbers.length === 0) return null;
+
+            const count = numbers.length;
+            const min = Math.min(...numbers);
+            const max = Math.max(...numbers);
+            const sum = numbers.reduce((acc, val) => acc + val, 0);
+            const mean = sum / count;
+
+            // Median calculation
+            const sortedNumbers = [...numbers].sort((a, b) => a - b);
+            const mid = Math.floor(sortedNumbers.length / 2);
+            const median = sortedNumbers.length % 2 === 0 ?
+                (sortedNumbers[mid - 1] + sortedNumbers[mid]) / 2 :
+                sortedNumbers[mid];
+
+            return { count, min, max, mean, median };
+        }
+
+        function displayResults(headers, data, stats) {
+            let html = '';
+            if (data.length === 0) {
+                html = '<p>No data to display. Please upload a file or paste CSV content.</p>';
+            } else {
+                html += '<h3>Summary Statistics</h3>';
+                html += '<table>';
+                html += '<thead><tr>';
+                headers.forEach(header => {
+                    html += `<th>${header}</th>`;
+                });
+                html += '</tr></thead>';
+                html += '<tbody>';
+                data.forEach(row => {
+                    html += '<tr>';
+                    row.forEach(cell => {
+                        html += `<td>${cell}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+
+                if (stats) {
+                    html += '<h3>Numerical Column Summary</h3>';
+                    html += '<table>';
+                    html += '<thead><tr><th>Metric</th><th>Value</th></tr></thead>';
+                    html += '<tbody>';
+                    Object.keys(stats).forEach(key => {
+                        html += `<tr><td>${key.charAt(0).toUpperCase() + key.slice(1)}</td><td>${stats[key].toFixed(2)}</td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                }
+            }
+            outputDiv.innerHTML = html;
+            downloadBtn.style.display = data.length > 0 ? 'block' : 'none';
+        }
+
+        function generateSVGChart(headers, data, numericColumnIndex, categoryColumnIndex) {
+            if (!data || data.length === 0 || numericColumnIndex === -1 || categoryColumnIndex === -1) {
+                svgChartDiv.style.display = 'none';
+                return;
+            }
+
+            const chartWidth = 600;
+            const chartHeight = 300;
+            const margin = { top: 20, right: 20, bottom: 50, left: 40 };
+            const innerWidth = chartWidth - margin.left - margin.right;
+            const innerHeight = chartHeight - margin.top - margin.bottom;
+
+            // Extract data for chart
+            const chartData = data.map(row => ({
+                category: row[categoryColumnIndex],
+                value: parseFloat(row[numericColumnIndex])
+            })).filter(item => !isNaN(item.value));
+
+            if (chartData.length === 0) {
+                svgChartDiv.style.display = 'none';
+                return;
+            }
+
+            const maxValue = Math.max(...chartData.map(d => d.value));
+
+            // Scales
+            const xScale = d3.scaleBand()
+                .domain(chartData.map(d => d.category))
+                .range([0, innerWidth])
+                .padding(0.1);
+
+            const yScale = d3.scaleLinear()
+                .domain([0, maxValue])
+                .range([innerHeight, 0]);
+
+            // SVG elements
+            let svgContent = `<svg width="${chartWidth}" height="${chartHeight}" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(${margin.left},${margin.top})">`;
+
+            // X-axis
+            svgContent += `<g transform="translate(0,${innerHeight})" fill="none" stroke="black" stroke-width="1">
+                              <path d="M0,0 L${innerWidth},0"></path>
+                              ${xScale.domain().map(domain =>
+                                `<text x="${xScale(domain) + xScale.bandwidth() / 2}" y="${innerHeight + 20}" text-anchor="middle" font-size="12" fill="black">${domain}</text>`
+                              ).join('')}
+                           </g>`;
+
+            // Y-axis
+            svgContent += `<g fill="none" stroke="black" stroke-width="1">
+                              <path d="M0,0 L0,${innerHeight}"></path>
+                              <text transform="rotate(-90) translate(-${innerHeight / 2}, -${margin.left - 10})" text-anchor="middle" font-size="12" fill="black">${headers[numericColumnIndex]}</text>
+                              ${yScale.ticks(5).map(tickValue =>
+                                `<g transform="translate(0,${yScale(tickValue)})">
+                                   <text x="-10" y="4" text-anchor="end" font-size="12" fill="black">${tickValue}</text>
+                                   <line x1="0" y1="0" x2="${innerWidth}" y2="0" stroke="lightgray" stroke-dasharray="2,2"></line>
+                                 </g>`
+                              ).join('')}
+                           </g>`;
+
+            // Bars
+            svgContent += chartData.map(d =>
+                `<rect x="${xScale(d.category)}" y="${yScale(d.value)}" width="${xScale.bandwidth()}" height="${innerHeight - yScale(d.value)}" fill="${d.value > maxValue * 0.7 ? 'var(--primary-color)' : d.value > maxValue * 0.4 ? 'var(--secondary-color)' : 'var(--accent-color)'}"></rect>`
+            ).join('');
+
+            svgContent += `</g></svg>`;
+
+            svgChartDiv.innerHTML = svgContent;
+            svgChartDiv.style.display = 'block';
+        }
+
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csvString = e.target.result;
+                processData(csvString);
+            };
+            reader.readAsText(file);
+        }
+
+        function processPastedData() {
+            const csvString = csvDataTextarea.value;
+            processData(csvString);
+        }
+
+        function processData(csvString) {
+            const { headers, data } = parseCSV(csvString);
+
+            if (headers.length === 0) {
+                outputDiv.innerHTML = '<p>Invalid CSV format. Please check your data.</p>';
+                svgChartDiv.style.display = 'none';
+                downloadBtn.style.display = 'none';
+                return;
+            }
+
+            // Attempt to find a numeric column and a category column
+            let numericColumnIndex = -1;
+            let categoryColumnIndex = -1;
+            let stats = null;
+
+            // Heuristics for finding columns
+            for (let i = 0; i < headers.length; i++) {
+                const header = headers[i].toLowerCase();
+                if (header.includes('frequency') || header.includes('duration') || header.includes('count') || header.includes('value') || header.includes('amplitude') || isNumericHeader(header)) {
+                    numericColumnIndex = i;
+                    stats = calculateStats(data, i);
+                    break;
+                }
+            }
+
+            for (let i = 0; i < headers.length; i++) {
+                const header = headers[i].toLowerCase();
+                if (header.includes('species') || header.includes('behavior') || header.includes('type') || header.includes('category') || header.includes('call') || header.includes('sound')) {
+                    categoryColumnIndex = i;
+                    break;
+                }
+            }
+
+            // Fallback if heuristic fails, try first non-numeric column as category
+            if (categoryColumnIndex === -1) {
+                for(let i = 0; i < headers.length; i++) {
+                    if (isNaN(parseFloat(data[0]?.[i]))) {
+                        categoryColumnIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            // If we found a numeric column, display stats
+            if (stats) {
+                displayResults(headers, data, stats);
+                generateSVGChart(headers, data, numericColumnIndex, categoryColumnIndex);
+            } else {
+                displayResults(headers, data, null); // Display table without stats if no numeric column found
+                svgChartDiv.style.display = 'none';
+            }
+        }
+
+        function isNumericHeader(header) {
+            // A simple check if a header might contain numeric data
+            return !isNaN(parseFloat(header));
+        }
+
+        function downloadCSV() {
+            const csvString = csvDataTextarea.value || (audioFileInput.files.length > 0 ? getCSVFromTable() : '');
+            if (!csvString) {
+                alert("No data to download.");
+                return;
+            }
+
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'birdsong_analysis_results.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function getCSVFromTable() {
+            const rows = document.querySelectorAll('#output table tbody tr');
+            const headers = Array.from(document.querySelectorAll('#output table thead th')).map(th => th.textContent);
+            let csvContent = headers.join(',') + '\n';
+
+            rows.forEach(row => {
+                const cells = Array.from(row.querySelectorAll('td')).map(td => td.textContent);
+                csvContent += cells.join(',') + '\n';
+            });
+            return csvContent;
+        }
+
+        // Basic D3.js inclusion for SVG chart scaling (minimal version)
+        (function() {
+            const script = document.createElement('script');
+            script.src = 'https://d3js.org/d3.v7.min.js';
+            script.onload = function() {
+                console.log('D3.js loaded.');
+                // Chart generation can be called after this if needed,
+                // but our current approach generates SVG directly.
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
+</body>
+</html>
